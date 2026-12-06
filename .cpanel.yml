@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/sh -c 'if [ -d dist ]; then /bin/cp -Rf dist/. $DEPLOYPATH; fi'

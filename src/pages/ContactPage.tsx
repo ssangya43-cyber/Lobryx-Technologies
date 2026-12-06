@@ -31,7 +31,9 @@ const SERVICE_OPTIONS = [
   'ATS, HRMS or LMS Platform',
   'Performance Marketing & Paid Ads',
   'AI-Assisted Ad Creatives & Video',
+  'Physical Marketing & Brand Identity',
   'SEO, Landing Pages & Digital Growth',
+  'Technology Consulting',
   'Cloud, Consulting or Technical Hiring',
 ];
 

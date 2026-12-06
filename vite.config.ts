@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,6 +25,10 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const strayZip = path.resolve(distDir, 'lobryx-cpanel-ready.zip');
+          if (fs.existsSync(strayZip)) {
+            fs.rmSync(strayZip, {force: true});
           }
         },
       },
