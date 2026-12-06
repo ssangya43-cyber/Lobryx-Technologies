@@ -1,0 +1,8 @@
+{
+  "name": "Lobryx Technologies",
+  "description": "Full-service technology, AI, web development, business software, and performance marketing company led by Ankur Mishra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

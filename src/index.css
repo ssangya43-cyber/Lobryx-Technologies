@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: #040A24;
+  --color-ink-900: #071033;
+  --color-ink-850: #0B1642;
+  --color-ink-800: #112057;
+  --color-ink-700: #1C317A;
+
+  --color-paper-50: #F8FAFE;
+  --color-paper-100: #EEF2FA;
+  --color-paper-200: #DCE4F2;
+
+  --color-flame-500: #FF6B00;
+  --color-flame-600: #E55A00;
+  --color-flame-400: #FF8533;
+
+  --color-aqua-400: #2BD4FF;
+  --color-aqua-500: #00B8F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ink-950);
+    color: #F4F7FF;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2BD4FF;
+    outline-offset: 3px;
+  }
+}
+
+/* Graphic Novel Texture & Panel Utilities */
+.halftone-dark {
+  background-image: radial-gradient(rgba(43, 212, 255, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.halftone-warm {
+  background-image: radial-gradient(rgba(255, 107, 0, 0.1) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.halftone-paper {
+  background-image: radial-gradient(rgba(7, 16, 51, 0.065) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.comic-panel-dark {
+  background-color: #091338;
+  border: 1.5px solid #1E3275;
+  box-shadow: 5px 5px 0px rgba(4, 10, 36, 0.9);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-panel-dark:hover {
+  border-color: rgba(255, 107, 0, 0.65);
+}
+
+.comic-panel-paper {
+  background-color: #FFFFFF;
+  border: 1.5px solid #0B1642;
+  box-shadow: 5px 5px 0px #0B1642;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-panel-paper:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #FF6B00;
+}
+
+.comic-frame-media {
+  border: 1.5px solid rgba(43, 212, 255, 0.25);
+  box-shadow: 6px 6px 0px rgba(4, 10, 36, 0.85);
+}
+
+/* Editorial Speech Callout (refined graphic-novel panel style, restrained & crisp) */
+.comic-callout {
+  position: relative;
+  background-color: #FFFFFF;
+  color: #071033;
+  border: 2px solid #071033;
+  box-shadow: 4px 4px 0px #FF6B00;
+}
+
+.comic-callout::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  background-color: #FFFFFF;
+  border-right: 2px solid #071033;
+  border-bottom: 2px solid #071033;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
